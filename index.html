@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2d">
+<title>Production Delay Prevention Checklist</title>
+<style>
+:root{--navy:#101b2d;--navy2:#172943;--ink:#172337;--muted:#64748b;--paper:#f4f7fb;--white:#fff;--teal:#16b8a6;--teal-dark:#087f78;--line:#e3eaf2;--gold:#f5b942}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.hero{background:radial-gradient(circle at 85% 20%,#24516a 0,transparent 30%),linear-gradient(130deg,#0d1829,#1a304b 70%,#0d5c61);color:white;padding:26px 0 76px;position:relative;overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.brand span{color:#66e2d3}.nav a{font-size:13px;text-decoration:none;color:#d8e5f0;border:1px solid #ffffff35;border-radius:30px;padding:9px 16px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:center;padding-top:72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff45;background:#ffffff12;padding:7px 12px;border-radius:30px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#b9fff4}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.03;letter-spacing:-.045em;margin:22px 0 20px;max-width:720px}
+h1 em{font-style:normal;color:#66e2d3}.hero p{font-size:17px;color:#d3dfeb;max-width:600px;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--teal);color:#062b31;text-decoration:none;border:0;border-radius:9px;padding:14px 20px;font-weight:850;font-size:14px;cursor:pointer;box-shadow:0 8px 22px #06151d35;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#45d9c7}.btn.secondary{background:white;color:var(--navy);box-shadow:none;border:1px solid var(--line)}
+.hero-note{font-size:12px!important;margin-top:14px!important;color:#aebfd0!important}
+.preview{background:#fff;color:var(--ink);border-radius:18px;padding:25px;box-shadow:0 25px 70px #07132165;transform:rotate(2deg);max-width:370px;margin:auto}
+.preview-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.preview h3{font-size:22px;line-height:1.2;margin:19px 0 8px}.preview p{font-size:12px;color:var(--muted);margin:0 0 18px}
+.mini-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef2f6;font-size:12px;font-weight:650}.tick{width:17px;height:17px;border:1.5px solid #9aabba;border-radius:4px;flex:none}
+.preview-foot{margin-top:17px;background:#e9faf7;border-radius:9px;padding:12px;font-size:11px;color:#087f78;font-weight:750}
+main{padding:58px 0 80px}.intro{text-align:center;max-width:700px;margin:0 auto 36px}.kicker{font-size:11px;font-weight:850;letter-spacing:.15em;color:var(--teal-dark);text-transform:uppercase}.intro h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;line-height:1.12;margin:10px 0}.intro p{color:var(--muted);margin:0}
+.progress-card{display:flex;align-items:center;justify-content:space-between;gap:20px;background:white;border:1px solid var(--line);padding:18px 22px;border-radius:14px;margin-bottom:22px;box-shadow:0 6px 24px #162b4208}
+.progress-copy strong{display:block;font-size:14px}.progress-copy span{font-size:12px;color:var(--muted)}.progress-number{font-size:25px;font-weight:900;color:var(--teal-dark);white-space:nowrap}
+.progress-track{height:7px;background:#e9eff5;border-radius:99px;margin-top:10px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#67d8c6);transition:width .25s}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.check-card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px 20px 17px;box-shadow:0 5px 22px #14243a07;transition:.2s}.check-card:hover{border-color:#b5e8e1;transform:translateY(-2px)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}.icon{width:38px;height:38px;border-radius:10px;background:#e8f9f6;display:grid;place-items:center;font-size:18px}.card-head h3{font-size:16px;margin:0}.card-head small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+label.item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid #f0f3f7;font-size:13px;color:#39485b;cursor:pointer}
+label.item input{appearance:none;width:17px;height:17px;border:1.5px solid #a9b7c6;border-radius:4px;margin:2px 0 0;flex:none;cursor:pointer}
+label.item input:checked{background:var(--teal-dark);border-color:var(--teal-dark);position:relative}
+label.item input:checked:after{content:"✓";color:white;position:absolute;inset:-2px 0 0 2px;font-size:13px;font-weight:900}
+label.item:has(input:checked) span{text-decoration:line-through;color:#8795a5}
+.score-panel{margin-top:26px;background:var(--navy);color:white;border-radius:16px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.score-panel h3{margin:0 0 5px;font-size:22px}.score-panel p{margin:0;color:#c4d0dc;font-size:13px}.score{font-size:40px;font-weight:900;color:#68e0d0;white-space:nowrap}.score small{font-size:12px;color:#c4d0dc;font-weight:600}
+.result{margin-top:16px;background:#e9faf7;color:#155b58;border:1px solid #c9eee8;padding:14px 16px;border-radius:10px;font-size:13px}
+.cta{margin-top:52px;background:linear-gradient(120deg,#e8f8f5,#eef4fb);border:1px solid #d6eee9;border-radius:18px;padding:36px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.cta h2{font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.03em;margin:8px 0}.cta p{color:#526477;margin:0;max-width:650px;font-size:14px}.cta .btn{white-space:nowrap}
+.footer{padding:26px 0 36px;text-align:center;color:#8492a2;font-size:11px}.footer strong{color:#536477}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:38px;padding-top:52px}.preview{max-width:420px;transform:none}.grid{grid-template-columns:1fr}.cta{grid-template-columns:1fr}.cta .btn{width:100%}.score-panel{grid-template-columns:1fr}.score{font-size:34px}.nav a{font-size:11px}.hero{padding-bottom:58px}}
+@media print{body{background:white}.hero{padding:15px 0 25px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.nav a,.hero .btn,.cta .btn{display:none}.hero-grid{padding-top:25px;grid-template-columns:1fr}.preview{display:none}h1{font-size:38px}.hero p{font-size:13px}.intro{margin-bottom:18px}main{padding:25px 0}.grid{grid-template-columns:1fr 1fr;gap:8px}.check-card{break-inside:avoid;padding:12px}.progress-card{margin-bottom:10px}.score-panel{padding:15px;margin-top:12px}.cta{margin-top:18px;padding:18px}.footer{padding:12px}.item{font-size:11px!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">[YOUR BUSINESS NAME] <span>• AUTOMATION</span></div>
+      <a href="#checklist">Start the checklist ↓</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">✦ Free manufacturing resource</div>
+        <h1>Spot production risks <em>before</em> they become delays.</h1>
+        <p>A practical 20-point checklist to help manufacturing teams review the everyday processes that keep production moving—from materials and maintenance to scheduling and reporting.</p>
+        <a class="btn" href="#checklist">Take the free checklist <span>→</span></a>
+        <p class="hero-note">Takes around 5 minutes • No sign-up required • Instant self-assessment</p>
+      </div>
+      <div class="preview" aria-label="Checklist preview">
+        <div class="preview-top"><span>OPERATIONS TOOLKIT</span><span>01 / 10</span></div>
+        <h3>Production<br>Readiness Check</h3>
+        <p>Are these essential controls in place at your facility?</p>
+        <div class="mini-row"><span class="tick"></span> Materials availability monitored</div>
+        <div class="mini-row"><span class="tick"></span> Preventive maintenance scheduled</div>
+        <div class="mini-row"><span class="tick"></span> Production deadlines tracked</div>
+        <div class="mini-row"><span class="tick"></span> Delays flagged to the right team</div>
+        <div class="preview-foot">✓ Identify gaps. Prioritise action. Keep work moving.</div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="checklist">
+  <section class="intro">
+    <div class="kicker">Your 5-minute operations check</div>
+    <h2>How prepared is your production process?</h2>
+    <p>Tick each statement that is consistently true in your business. Your score updates automatically as you go.</p>
+  </section>
+  <section class="progress-card" aria-live="polite">
+    <div class="progress-copy" style="flex:1"><strong>Your checklist progress</strong><span id="progressText">0 of 20 checks completed</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+    <div class="progress-number" id="progressPercent">0%</div>
+  </section>
+  <section class="grid">
+    <article class="check-card"><div class="card-head"><div class="icon">📦</div><div><small>01 / Materials</small><h3>Raw Material Availability</h3></div></div>
+      <label class="item"><input type="checkbox"><span>Raw materials are checked before production begins.</span></label>
+      <label class="item"><input type="checkbox"><span>Low-stock levels are monitored and flagged in time.</span></label></article>
+    <article class="check-card"><div class="card-head"><div class="icon">⚙️</div><div><small>02 / Equipment</small><h3>Machine Maintenance</h3></div></div>
+      <label class="item"><input type="checkbox"><span>Machines are inspected and maintained on a planned schedule.</span></label>
+      <label class="item"><input type="checkbox"><span>Maintenance tasks and equipment issues are documented.</span></label></article>
+    <article class="check-card"><div class="card-head"><div class="icon">👷</div><div><small>03 / People</small><h3>Workforce Availability</h3></div></div>
+      <label class="item"><input type="checkbox"><span>Staff availability is confirmed before each production shift.</span></label>
+      <label class="item"><input type="checkbox"><span>There is a coverage plan for unexpected staff absences.</span></label></article>
+    <article class="check-card"><div class="card-head"><div class="icon">🗓️</div><div><small>04 / Planning</small><h3>Production Scheduling</h3></div></div>
+      <label class="item"><input type="checkbox"><span>Production schedules are reviewed and updated regularly.</span></label>
+      <label class="item"><input type="checkbox"><span>Upcoming deadlines and delayed jobs are clearly visible.</span></label></article>
+    <article class="check-card"><div class="card-head"><div class="icon">🚚</div><div><small>05 / Suppliers</small><h3>Supplier Coordination</h3></div></div>
+      <label class="item"><input type="checkbox"><span>Supplier delivery dates are tracked against requirements.</span></label>
+      <label class="item"><input type="checkbox"><span>Late or at-risk deliveries are followed up promptly.</span></label></article>
+    <article class="check-card"><div class="card-head"><div class="icon">🧾</div><div><small>06 / Orders</small><h3>Order Tracking</h3></div></div>
+      <label class="item"><input type="checkbox"><span>Teams can quickly identify orders that are behind schedule.</span></label>
+      <label class="item"><input type="checkbox"><span>Customers are updated when delivery dates change.</span></label></article>
+    <article class="check-card"><div class="card-head"><div class="icon">🔎</div><div><small>07 / Quality</small><h3>Quality Control</h3></div></div>
+      <label class="item"><input type="checkbox"><span>Quality checks take place at defined production stages.</span></label>
+      <label class="item"><input type="checkbox"><span>Recurring defects and rework are recorded and reviewed.</span></label></article>
+    <article class="check-card"><div class="card-head"><div class="icon">💬</div><div><small>08 / Teams</small><h3>Communication</h3></div></div>
+      <label class="item"><input type="checkbox"><span>Relevant teams receive timely updates about schedule changes.</span></label>
+      <label class="item"><input type="checkbox"><span>Staff know where to find current production information.</span></label></article>
+    <article class="check-card"><div class="card-head"><div class="icon">📊</div><div><small>09 / Visibility</small><h3>Production Monitoring</h3></div></div>
+      <label class="item"><input type="checkbox"><span>Daily production targets are compared with actual output.</span></label>
+      <label class="item"><input type="checkbox"><span>Unusual delays or performance changes are flagged promptly.</span></label></article>
+    <article class="check-card"><div class="card-head"><div class="icon">📋</div><div><small>10 / Reporting</small><h3>Reporting & Documentation</h3></div></div>
+      <label class="item"><input type="checkbox"><span>Daily production reports are maintained consistently.</span></label>
+      <label class="item"><input type="checkbox"><span>Production data is reviewed to identify recurring bottlenecks.</span></label></article>
+  </section>
+  <section class="score-panel" aria-live="polite">
+    <div><h3>Your Production Readiness Score</h3><p id="scoreMessage">Complete the checklist to see your operational self-assessment.</p></div>
+    <div class="score"><span id="scoreValue">0</span><small> / 20 checks</small></div>
+  </section>
+  <div class="result" id="resultBox">Your score is a simple self-assessment—not a formal operational audit. Use unchecked items to identify where a closer review may be useful.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px">
+    <button class="btn" onclick="window.print()">Print / Save as PDF ↗</button>
+    <button class="btn secondary" onclick="resetChecklist()">Reset checklist</button>
+  </div>
+  <section class="cta">
+    <div><div class="kicker">Find your next improvement</div><h2>Could smarter workflows help prevent avoidable delays?</h2><p>AI and workflow automation can support tasks such as low-stock notifications, maintenance reminders, production status summaries and exception alerts. The right solution depends on your current systems, processes and data.</p></div>
+    <a class="btn" href="mailto:YOUR_EMAIL@example.com?subject=Manufacturing%20Automation%20Assessment">Request a free assessment →</a>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><strong>[YOUR BUSINESS NAME]</strong> · Practical AI automation for manufacturing teams<br>Replace the business name and contact email before sharing. This checklist is educational and does not guarantee that production delays will be prevented.</div></footer>
+<script>
+const boxes=[...document.querySelectorAll('.check-card input[type="checkbox"]')];
+function updateScore(){
+ const count=boxes.filter(b=>b.checked).length, pct=Math.round(count/boxes.length*100);
+ document.getElementById('scoreValue').textContent=count;
+ document.getElementById('progressText').textContent=`${count} of ${boxes.length} checks completed`;
+ document.getElementById('progressPercent').textContent=pct+'%';
+ document.getElementById('progressFill').style.width=pct+'%';
+ let message, result;
+ if(count>=17){message='You have many of the core checks in place. Keep monitoring performance and review exceptions.';result='Strong foundations: maintain your current controls and look for recurring exceptions or weak handoffs.'}
+ else if(count>=12){message='Several important controls are in place, with a few areas worth tightening.';result='Some gaps to review: prioritise unchecked items that could disrupt your highest-priority production orders.'}
+ else if(count>=7){message='Your checklist points to multiple areas where more consistent monitoring may help.';result='Improvement opportunities: choose the two or three unchecked controls most likely to affect your operations and assign an owner.'}
+ else {message='There may be significant opportunities to improve visibility and consistency.';result='Start with the basics: identify your most common delay causes, assign responsibility and establish a simple tracking routine.'}
+ document.getElementById('scoreMessage').textContent=message;
+ document.getElementById('resultBox').textContent=result+' This score is an indicative self-assessment, not a formal audit or prediction.';
+}
+boxes.forEach(b=>b.addEventListener('change',updateScore));
+function resetChecklist(){boxes.forEach(b=>b.checked=false);updateScore();window.scrollTo({top:document.getElementById('checklist').offsetTop-20,behavior:'smooth'})}
+updateScore();
+</script>
+</body>
+</html>
